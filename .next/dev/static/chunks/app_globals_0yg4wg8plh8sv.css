@@ -357,6 +357,10 @@ img, video {
   top: 1.25rem;
 }
 
+.top-4 {
+  top: 1rem;
+}
+
 .z-10 {
   z-index: 10;
 }
@@ -551,6 +555,10 @@ img, video {
   height: 1px;
 }
 
+.h-48 {
+  height: 12rem;
+}
+
 .max-h-\[85vh\] {
   max-height: 85vh;
 }
@@ -647,6 +655,10 @@ img, video {
   max-width: 20rem;
 }
 
+.max-w-4xl {
+  max-width: 56rem;
+}
+
 .flex-1 {
   flex: 1;
 }
@@ -704,6 +716,10 @@ img, video {
 
 .justify-center {
   justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
 }
 
 .gap-1 {
@@ -1009,6 +1025,25 @@ img, video {
   background-color: #fffffff2;
 }
 
+.bg-gradient-to-t {
+  background-image: linear-gradient(to top, var(--tw-gradient-stops));
+}
+
+.from-black\/55 {
+  --tw-gradient-from: #0000008c var(--tw-gradient-from-position);
+  --tw-gradient-to: #0000 var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.via-black\/10 {
+  --tw-gradient-to: #0000  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #0000001a var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+
 .bg-cover {
   background-size: cover;
 }
@@ -1198,6 +1233,10 @@ img, video {
 
 .pt-6 {
   padding-top: 1.5rem;
+}
+
+.pt-5 {
+  padding-top: 1.25rem;
 }
 
 .text-left {
@@ -1885,6 +1924,10 @@ body {
     margin-top: 1.75rem;
   }
 
+  .sm\:h-60 {
+    height: 15rem;
+  }
+
   .sm\:min-w-\[4\.5rem\] {
     min-width: 4.5rem;
   }
@@ -1958,6 +2001,11 @@ body {
   .sm\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
+  }
+
+  .sm\:px-7 {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
   }
 
   .sm\:pb-16 {

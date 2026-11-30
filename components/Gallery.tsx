@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Folder, FolderOpen, X } from "lucide-react";
 
 const photos = [
   { src: "/gallery-1.jpg", alt: "Wedding Memory 1" },
@@ -20,6 +20,7 @@ const photos = [
 
 export default function Gallery() {
   const [active, setActive] = useState<number | null>(null);
+  const [isAlbumOpen, setIsAlbumOpen] = useState(false);
 
   function move(direction: number) {
     setActive((current) =>
@@ -49,24 +50,91 @@ export default function Gallery() {
           <p className="section-kicker">A few favorite moments</p>
           <h2 className="font-display mt-4 text-5xl font-light sm:text-6xl">Our memories</h2>
         </div>
-        <div className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[230px] sm:gap-4 md:grid-cols-4">
-          {photos.map((photo, index) => (
-            <button
-              type="button"
-              onClick={() => setActive(index)}
-              key={photo.src}
-              aria-label={`View photo: ${photo.alt}`}
-              className="group relative overflow-hidden rounded-xl bg-stone-200"
-            >
-              {/* Local image ကို တိုက်ရိုက်ခေါ်ယူရန် photo.src ဟုသာ ထားပါ */}
+        <div className="mx-auto max-w-4xl">
+          <button
+            type="button"
+            aria-expanded={isAlbumOpen}
+            aria-controls="gallery-photos"
+            onClick={() => setIsAlbumOpen((open) => !open)}
+            className="group w-full overflow-hidden rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface)] text-left shadow-sm transition hover:shadow-lg"
+          >
+            <div className="relative h-48 overflow-hidden sm:h-60">
               <img
-                src={photo.src}
-                alt={photo.alt}
+                src={photos[0].src}
+                alt=""
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-            </button>
-          ))}
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+              <div className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[var(--theme-accent)] shadow-md">
+                {isAlbumOpen ? <FolderOpen size={21} /> : <Folder size={21} />}
+              </div>
+              <span className="absolute bottom-4 right-4 rounded-full bg-[var(--theme-soft)] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[var(--theme-accent-strong)]">
+                {photos.length} photos
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-7">
+              <div>
+                <h3 className="font-display text-2xl text-[var(--theme-ink)] sm:text-3xl">
+                  Pre-Wedding Album
+                </h3>
+                <p className="mt-1 text-xs text-stone-500 sm:text-sm">
+                  မင်္ဂလာအကြို အမှတ်တရပုံရိပ်များ
+                </p>
+              </div>
+              <ChevronDown
+                aria-hidden="true"
+                size={20}
+                className={`shrink-0 text-[var(--theme-accent)] transition-transform duration-300 ${
+                  isAlbumOpen ? "rotate-180" : ""
+                }`}
+              />
+            </div>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {isAlbumOpen && (
+              <motion.div
+                id="gallery-photos"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="overflow-hidden"
+              >
+                <div className="pt-5">
+                  <div className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[230px] sm:gap-4 md:grid-cols-4">
+                    {photos.map((photo, index) => (
+                      <button
+                        type="button"
+                        onClick={() => setActive(index)}
+                        key={photo.src}
+                        aria-label={`View photo: ${photo.alt}`}
+                        className="group relative overflow-hidden rounded-xl bg-stone-200"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-6 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setIsAlbumOpen(false)}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-2.5 text-xs font-medium text-[var(--theme-accent-strong)] transition hover:bg-[var(--theme-soft)]"
+                    >
+                      <ChevronDown size={15} className="rotate-180" />
+                      Close album
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
       <AnimatePresence>
