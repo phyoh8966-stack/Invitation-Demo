@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sample-digital-invitation.vercel.app"),
+  metadataBase: new URL("https://suprise-handmade-demo.vercel.app"),
   title: "Digital Wedding Invitation - Live Demo",
   description: "Explore a live demo of an interactive digital wedding invitation.",
   openGraph: {

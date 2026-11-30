@@ -1742,13 +1742,13 @@ const WISHES_KEY = "phyo-eaint-wedding-wishes";
 const RSVP_KEY = "phyo-eaint-wedding-rsvps";
 const initialWishes = [
     {
-        name: "May & family",
-        message: "Wishing you a lifetime filled with laughter, kindness, and a love that grows every day.",
+        name: "မေ နှင့် မိသားစု",
+        message: "ပျော်ရွှင်ကြည်နူးမှုတွေနဲ့ ပြည့်စုံပြီး တစ်နေ့ထက်တစ်နေ့ ပိုမိုချစ်ခင်ကြင်နာနိုင်ကြပါစေလို့ ဆုမွန်ကောင်းတောင်းပေးပါတယ်။",
         createdAt: 3
     },
     {
-        name: "A friend",
-        message: "So happy to celebrate this beautiful beginning with you both. Here’s to forever!",
+        name: "သူငယ်ချင်းတစ်ဦး",
+        message: "နှစ်ဦးသားရဲ့ လှပတဲ့ ဘဝခရီးလမ်းအစအတွက် အရမ်းဝမ်းသာဂုဏ်ယူမိပါတယ်။ ထာဝရပျော်ရွှင်ကြပါစေ!",
         createdAt: 2
     }
 ];
@@ -1764,7 +1764,7 @@ function RSVP() {
                 if (saved) setWishes(JSON.parse(saved));
             } catch (storageError) {
                 console.error("Unable to load saved wedding wishes.", storageError);
-                setError("Saved wishes could not be loaded in this browser.");
+                setError("ယခင်သိမ်းဆည်းထားသော ဆုမွန်ကောင်းစာသားများကို ဖွင့်၍မရပါ။");
             }
         }
     }["RSVP.useEffect"], []);
@@ -1787,7 +1787,7 @@ function RSVP() {
                 name,
                 attendance,
                 guests: String(formData.get("guests") ?? "1"),
-                food: String(formData.get("food") ?? "No preference"),
+                food: String(formData.get("food") ?? "အထူးရွေးချယ်ရန်မရှိပါ"),
                 phone: String(formData.get("phone") ?? ""),
                 submittedAt: new Date().toISOString()
             });
@@ -1816,7 +1816,7 @@ function RSVP() {
             });
         } catch (storageError) {
             console.error("Unable to save wedding RSVP.", storageError);
-            setError("Your response could not be saved in this browser. Please try again.");
+            setError("လူကြီးမင်း၏ အကြောင်းပြန်ကြားချက်ကို သိမ်းဆည်း၍မရပါ။ ကျေးဇူးပြု၍ ထပ်မံကြိုးစားကြည့်ပါ။");
         }
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1830,15 +1830,15 @@ function RSVP() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "section-kicker",
-                            children: "We saved you a seat"
+                            children: "လူကြီးမင်းအတွက် နေရာလေး စီစဉ်ထားပါသည်"
                         }, void 0, false, {
                             fileName: "[project]/components/RSVP.tsx",
                             lineNumber: 70,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "font-display mt-4 text-5xl font-light sm:text-6xl",
-                            children: "Will you join us?"
+                            className: "font-display mt-4 text-4xl font-light sm:text-5xl",
+                            children: "မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပါမည်လား?"
                         }, void 0, false, {
                             fileName: "[project]/components/RSVP.tsx",
                             lineNumber: 71,
@@ -1846,7 +1846,7 @@ function RSVP() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "mt-4 text-sm leading-7 text-stone-500",
-                            children: "Kindly reply by 1 May 2027. Having you with us would mean the world."
+                            children: "၂၀၂၇ ခုနှစ်၊ မေလ (၁) ရက်နေ့ နောက်ဆုံးထား၍ အကြောင်းပြန်ကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ လူကြီးမင်းတို့ ကြွရောက်ချီးမြှင့်ခြင်းသည် ကျွန်ုပ်တို့အတွက် အထူးဂုဏ်ယူဝမ်းမြောက်စရာ ဖြစ်ပါသည်။"
                         }, void 0, false, {
                             fileName: "[project]/components/RSVP.tsx",
                             lineNumber: 72,
@@ -1868,14 +1868,14 @@ function RSVP() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                     className: "block text-xs text-stone-600",
                                     children: [
-                                        "Your full name *",
+                                        "လူကြီးမင်း၏ အမည်အပြည့်အစုံ *",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                             required: true,
                                             name: "name",
                                             autoComplete: "name",
                                             maxLength: 100,
                                             className: "mt-2 w-full border-b border-stone-300 bg-transparent px-0 py-3 text-sm text-stone-800 outline-none transition focus:border-[var(--theme-accent)]",
-                                            placeholder: "Name(s)"
+                                            placeholder: "အမည် ထည့်သွင်းပါ"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
                                             lineNumber: 77,
@@ -1891,7 +1891,7 @@ function RSVP() {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("legend", {
                                             className: "mb-3 text-xs text-stone-600",
-                                            children: "Will you be joining us? *"
+                                            children: "မင်္ဂလာပွဲသို့ တက်ရောက်နိုင်ခြင်း ရှိ/မရှိ? *"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
                                             lineNumber: 80,
@@ -1914,7 +1914,7 @@ function RSVP() {
                                                             lineNumber: 83,
                                                             columnNumber: 19
                                                         }, this),
-                                                        " Joyfully accepts"
+                                                        " ဝမ်းမြောက်စွာ တက်ရောက်ပါမည်"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/RSVP.tsx",
@@ -1935,7 +1935,7 @@ function RSVP() {
                                                             lineNumber: 86,
                                                             columnNumber: 19
                                                         }, this),
-                                                        " Regretfully declines"
+                                                        " မတက်ရောက်နိုင်ပါသဖြင့် ခွင့်လွှတ်ပါရန်"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/RSVP.tsx",
@@ -1960,7 +1960,7 @@ function RSVP() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                             className: "text-xs text-stone-600",
                                             children: [
-                                                "Guests",
+                                                "တက်ရောက်မည့် လူဦးရေ",
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                                     name: "guests",
                                                     defaultValue: "1",
@@ -1974,8 +1974,11 @@ function RSVP() {
                                                         6
                                                     ].map((number)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                             value: number,
-                                                            children: number
-                                                        }, number, false, {
+                                                            children: [
+                                                                number,
+                                                                " ဦး"
+                                                            ]
+                                                        }, number, true, {
                                                             fileName: "[project]/components/RSVP.tsx",
                                                             lineNumber: 93,
                                                             columnNumber: 55
@@ -1994,39 +1997,43 @@ function RSVP() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                             className: "text-xs text-stone-600",
                                             children: [
-                                                "Food preference",
+                                                "အစားအသောက် ရွေးချယ်မှု",
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                                     name: "food",
-                                                    defaultValue: "No preference",
+                                                    defaultValue: "အထူးရွေးချယ်ရန်မရှိပါ",
                                                     className: "mt-2 w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-[var(--theme-accent)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            children: "No preference"
+                                                            value: "အထူးရွေးချယ်ရန်မရှိပါ",
+                                                            children: "အထူးရွေးချယ်ရန်မရှိပါ"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/RSVP.tsx",
                                                             lineNumber: 98,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            children: "Vegetarian"
+                                                            value: "သက်သတ်လွတ် (Vegetarian)",
+                                                            children: "သက်သတ်လွတ် (Vegetarian)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/RSVP.tsx",
-                                                            lineNumber: 98,
-                                                            columnNumber: 49
+                                                            lineNumber: 99,
+                                                            columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            children: "Vegan"
+                                                            value: "သက်သတ်လွတ် (Vegan)",
+                                                            children: "သက်သတ်လွတ် (Vegan)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/RSVP.tsx",
-                                                            lineNumber: 98,
-                                                            columnNumber: 76
+                                                            lineNumber: 100,
+                                                            columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            children: "Other dietary needs"
+                                                            value: "အခြား အစားအသောက်လိုအပ်ချက်",
+                                                            children: "အခြား အစားအသောက်လိုအပ်ချက်"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/RSVP.tsx",
-                                                            lineNumber: 98,
-                                                            columnNumber: 98
+                                                            lineNumber: 101,
+                                                            columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
@@ -2049,43 +2056,14 @@ function RSVP() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                     className: "block text-xs text-stone-600",
                                     children: [
-                                        "Phone number",
+                                        "ဆက်သွယ်ရန် ဖုန်းနံပါတ်",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                             name: "phone",
                                             type: "tel",
                                             autoComplete: "tel",
                                             maxLength: 30,
                                             className: "mt-2 w-full border-b border-stone-300 bg-transparent px-0 py-3 text-sm outline-none focus:border-[var(--theme-accent)]",
-                                            placeholder: "For any updates"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 103,
-                                            columnNumber: 15
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 102,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                    className: "block text-xs text-stone-600",
-                                    children: [
-                                        "Leave a note for the couple ",
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "text-stone-400",
-                                            children: "(optional)"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 105,
-                                            columnNumber: 89
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-                                            name: "wish",
-                                            rows: 3,
-                                            maxLength: 500,
-                                            className: "mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm outline-none focus:border-[var(--theme-accent)]",
-                                            placeholder: "A little love goes a long way..."
+                                            placeholder: "အကြောင်းကြားစရာရှိပါက ဆက်သွယ်နိုင်ရန်"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
                                             lineNumber: 106,
@@ -2097,48 +2075,77 @@ function RSVP() {
                                     lineNumber: 105,
                                     columnNumber: 13
                                 }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                    className: "block text-xs text-stone-600",
+                                    children: [
+                                        "မင်္ဂလာမောင်နှံအတွက် ဆုမွန်ကောင်းစကား ",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "text-stone-400",
+                                            children: "(မဖြစ်မနေ ထည့်ရန်မလိုပါ)"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/RSVP.tsx",
+                                            lineNumber: 108,
+                                            columnNumber: 99
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                            name: "wish",
+                                            rows: 3,
+                                            maxLength: 500,
+                                            className: "mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm outline-none focus:border-[var(--theme-accent)]",
+                                            placeholder: "ကြည်နူးဖွယ် ဆုမွန်ကောင်းစကားလေး ရေးသားပေးပါ..."
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/RSVP.tsx",
+                                            lineNumber: 109,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/RSVP.tsx",
+                                    lineNumber: 108,
+                                    columnNumber: 13
+                                }, this),
                                 error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                     role: "alert",
                                     className: "text-sm text-red-700",
                                     children: error
                                 }, void 0, false, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 108,
+                                    lineNumber: 111,
                                     columnNumber: 23
                                 }, this),
                                 submitted && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                     role: "status",
                                     className: "text-sm text-[var(--theme-accent-strong)]",
-                                    children: "Thank you! Your response has been saved on this device."
+                                    children: "ကျေးဇူးတင်ပါသည်! လူကြီးမင်း၏ အကြောင်းပြန်ကြားချက်ကို မှတ်တမ်းတင်ပြီးပါပြီ။"
                                 }, void 0, false, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 109,
+                                    lineNumber: 112,
                                     columnNumber: 27
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "submit",
-                                    className: "inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[var(--theme-accent)]",
+                                    className: "inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-xs font-medium tracking-wide text-white transition hover:bg-[var(--theme-accent)]",
                                     children: [
-                                        "Send your reply ",
+                                        "အတည်ပြုပေးပို့မည် ",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$send$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Send$3e$__["Send"], {
                                             size: 13
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 111,
-                                            columnNumber: 31
+                                            lineNumber: 114,
+                                            columnNumber: 33
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 110,
+                                    lineNumber: 113,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-[10px] leading-5 text-stone-400",
-                                    children: "This demo stores responses only in this browser. Connect a secure RSVP service to receive them across devices."
+                                    className: "text-[11px] leading-5 text-stone-400",
+                                    children: "ဤ Live Demo တွင် အချက်အလက်များကို လက်ရှိ Browser အတွင်း၌သာ ယာယီသိမ်းဆည်းပေးပါသည်။ အမှန်တကယ် အသုံးပြုမည့် ဖိတ်စာများတွင် အချက်အလက်များ တိုက်ရိုက်လက်ခံရရှိနိုင်ရန် စနစ်တကျ ချိတ်ဆက်ပေးပါသည်။"
                                 }, void 0, false, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 113,
+                                    lineNumber: 116,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -2157,29 +2164,29 @@ function RSVP() {
                                             className: "text-[var(--theme-accent)]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 118,
+                                            lineNumber: 121,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "section-kicker",
-                                            children: "Notes from our loved ones"
+                                            children: "ချစ်ခင်ရသူများထံမှ ဆုမွန်ကောင်းစကားများ"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 119,
+                                            lineNumber: 122,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 117,
+                                    lineNumber: 120,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "font-display mt-3 text-4xl",
-                                    children: "Guest wishes"
+                                    className: "font-display mt-3 text-3xl sm:text-4xl",
+                                    children: "ဧည့်သည်တော်များ၏ ဆုတောင်းစကား"
                                 }, void 0, false, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 121,
+                                    lineNumber: 124,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2187,10 +2194,10 @@ function RSVP() {
                                     children: [
                                         wishes.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-sm text-stone-500",
-                                            children: "Your first kind words will mean so much to us."
+                                            children: "လူကြီးမင်း၏ ပထမဆုံး ဆုမွန်ကောင်းစကားလေးသည် ကျွန်ုပ်တို့အတွက် အထူးတန်ဖိုးရှိလှပါသည်။"
                                         }, void 0, false, {
                                             fileName: "[project]/components/RSVP.tsx",
-                                            lineNumber: 123,
+                                            lineNumber: 126,
                                             columnNumber: 39
                                         }, this),
                                         wishes.slice(0, 5).map((wish, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].article, {
@@ -2205,7 +2212,7 @@ function RSVP() {
                                                 className: "border-l border-[var(--theme-border)] bg-[var(--theme-surface)] px-5 py-4",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "font-display text-xl leading-7 text-stone-700",
+                                                        className: "font-display text-lg leading-7 text-stone-700",
                                                         children: [
                                                             "“",
                                                             wish.message,
@@ -2213,36 +2220,36 @@ function RSVP() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/RSVP.tsx",
-                                                        lineNumber: 126,
+                                                        lineNumber: 129,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "mt-2 text-[9px] uppercase tracking-[0.16em] text-[var(--theme-accent)]",
+                                                        className: "mt-2 text-[11px] tracking-wide text-[var(--theme-accent)]",
                                                         children: [
-                                                            "With love, ",
+                                                            "ချစ်ခင်စွာဖြင့် - ",
                                                             wish.name
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/RSVP.tsx",
-                                                        lineNumber: 127,
+                                                        lineNumber: 130,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, `${wish.createdAt}-${index}`, true, {
                                                 fileName: "[project]/components/RSVP.tsx",
-                                                lineNumber: 125,
+                                                lineNumber: 128,
                                                 columnNumber: 17
                                             }, this))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/RSVP.tsx",
-                                    lineNumber: 122,
+                                    lineNumber: 125,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/RSVP.tsx",
-                            lineNumber: 116,
+                            lineNumber: 119,
                             columnNumber: 11
                         }, this)
                     ]
